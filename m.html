@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>For You ❤️</title>
+
+    <style>
+        body {
+            background: #ffeef5;
+            text-align: center;
+            font-family: Arial, sans-serif;
+            padding-top: 120px;
+        }
+
+        .card {
+            background: white;
+            width: 350px;
+            margin: auto;
+            padding: 35px;
+            border-radius: 25px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.15);
+        }
+
+        h1 {
+            color: #ff4f81;
+        }
+
+        p {
+            font-size: 20px;
+            color: #555;
+            line-height: 1.7;
+        }
+
+        .heart {
+            font-size: 50px;
+        }
+
+        button {
+            background: #ff4f81;
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 20px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        #message {
+            display: none;
+            margin-top: 20px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="card">
+
+        <div class="heart">💗</div>
+
+        <h1>Hey Chuhа! 🐭</h1>
+
+        <p>
+            Ek chhota sa message hai... 🌸<br>
+            Tum thode se pagal ho 😂<br>
+            Thode se cute bhi ho ✨<br>
+            Aur haan... kaafi special ho ❤️
+        </p>
+
+        <button onclick="showMessage()">Click karo 💌</button>
+
+        <p id="message">
+            Ab smile kar do 😊❤️
+        </p>
+
+    </div>
+
+    <script>
+        function showMessage() {
+            document.getElementById("message").style.display = "block";
+        }
+    </script>
+
+</body>
+</html>
