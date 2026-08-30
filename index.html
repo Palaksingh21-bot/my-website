@@ -3,9 +3,14 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>For You ❤️</title>
+
+  <title>For My Bestie 🫶</title>
 
   <style>
+    * {
+      box-sizing: border-box;
+    }
+
     body {
       margin: 0;
       min-height: 100vh;
@@ -13,22 +18,31 @@
       justify-content: center;
       align-items: center;
       font-family: Arial, sans-serif;
-      background: linear-gradient(135deg, #ffd6e7, #fff0f6);
+      background: linear-gradient(135deg, #ffd6e8, #e8dcff);
+      overflow: hidden;
       text-align: center;
     }
 
-    .box {
-      background: white;
+    .card {
+      width: 88%;
+      max-width: 420px;
       padding: 35px 25px;
-      border-radius: 25px;
-      width: 80%;
-      max-width: 400px;
-      box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+      background: rgba(255, 255, 255, 0.95);
+      border-radius: 30px;
+      box-shadow: 0 15px 40px rgba(0,0,0,0.15);
+      position: relative;
+      z-index: 2;
+    }
+
+    .emoji {
+      font-size: 55px;
+      animation: bounce 1.5s infinite;
     }
 
     h1 {
-      color: #ff4f81;
+      color: #ff5790;
       font-size: 32px;
+      margin: 15px 0;
     }
 
     p {
@@ -38,49 +52,134 @@
     }
 
     button {
+      margin-top: 15px;
+      padding: 14px 28px;
       border: none;
-      padding: 13px 25px;
-      border-radius: 25px;
-      background: #ff4f81;
+      border-radius: 30px;
+      background: #ff5790;
       color: white;
       font-size: 17px;
       cursor: pointer;
+      box-shadow: 0 6px 15px rgba(255,87,144,0.3);
     }
 
     button:hover {
-      background: #ff2f6d;
+      transform: scale(1.05);
     }
 
-    #message {
+    #surprise {
       display: none;
-      margin-top: 20px;
-      color: #ff4f81;
+      margin-top: 25px;
+    }
+
+    .message {
+      color: #ff5790;
       font-weight: bold;
+    }
+
+    .heart {
+      position: fixed;
+      bottom: -30px;
+      font-size: 25px;
+      animation: float 5s linear forwards;
+      pointer-events: none;
+    }
+
+    @keyframes float {
+      0% {
+        transform: translateY(0) rotate(0deg);
+        opacity: 1;
+      }
+
+      100% {
+        transform: translateY(-110vh) rotate(360deg);
+        opacity: 0;
+      }
+    }
+
+    @keyframes bounce {
+      0%, 100% {
+        transform: translateY(0);
+      }
+
+      50% {
+        transform: translateY(-10px);
+      }
     }
   </style>
 </head>
 
 <body>
 
-  <div class="box">
-    <h1>Hey You ❤️</h1>
+  <div class="card">
+
+    <div class="emoji">🫶</div>
+
+    <h1>Oye Bestie! 💗</h1>
 
     <p>
-      I made this little website just for you 🥺💗
+      Ek chhoti si cheez banayi hai
       <br>
-      Because you are really special to me.
+      sirf mere favourite human ke liye 🥹✨
     </p>
 
-    <button onclick="showMessage()">Click Me 💌</button>
+    <button onclick="openSurprise()">
+      Open Surprise 💌
+    </button>
 
-    <p id="message">
-      You make my days a little happier ✨❤️
-    </p>
+    <div id="surprise">
+
+      <p class="message">
+        Tu sirf mera best friend nahi hai... 🥹
+        <br><br>
+        Tu woh insaan hai jiske saath
+        bina kisi reason ke bhi hasi aa jaati hai 😂
+        <br><br>
+        Thank you for always being there! 🫶
+        <br><br>
+        BEST FRIENDS FOREVER? 🤝💗
+      </p>
+
+      <div style="font-size:40px;">
+        🥹 🫶 ✨ 💗 🌷
+      </div>
+
+    </div>
+
   </div>
 
   <script>
-    function showMessage() {
-      document.getElementById("message").style.display = "block";
+    function openSurprise() {
+
+      document.getElementById("surprise").style.display = "block";
+
+      for (let i = 0; i < 25; i++) {
+
+        setTimeout(() => {
+
+          const heart = document.createElement("div");
+
+          heart.className = "heart";
+
+          const emojis = ["💗", "💖", "💕", "🫶", "✨", "🌷"];
+
+          heart.innerHTML =
+            emojis[Math.floor(Math.random() * emojis.length)];
+
+          heart.style.left = Math.random() * 100 + "vw";
+
+          heart.style.animationDuration =
+            (3 + Math.random() * 3) + "s";
+
+          document.body.appendChild(heart);
+
+          setTimeout(() => {
+            heart.remove();
+          }, 6000);
+
+        }, i * 100);
+
+      }
     }
   </script>
 
