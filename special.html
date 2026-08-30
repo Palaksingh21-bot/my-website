@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Just For You ❤️</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-family: Arial, sans-serif;
+      background: linear-gradient(135deg, #ffd6e7, #e8d9ff);
+      overflow: hidden;
+    }
+
+    .card {
+      width: 88%;
+      max-width: 390px;
+      padding: 25px;
+      text-align: center;
+      background: rgba(255,255,255,0.95);
+      border-radius: 30px;
+      box-shadow: 0 15px 40px rgba(0,0,0,0.15);
+      animation: appear 1s ease;
+    }
+
+    .photo {
+      width: 190px;
+      height: 190px;
+      object-fit: cover;
+      border-radius: 50%;
+      border: 6px solid white;
+      box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+    }
+
+    h1 {
+      color: #ff4f81;
+      margin: 20px 0 10px;
+    }
+
+    .intro {
+      color: #666;
+      font-size: 17px;
+      line-height: 1.5;
+    }
+
+    button {
+      margin-top: 12px;
+      padding: 13px 25px;
+      border: none;
+      border-radius: 25px;
+      background: #ff4f81;
+      color: white;
+      font-size: 16px;
+      cursor: pointer;
+    }
+
+    #message {
+      display: none;
+      color: #ff4f81;
+      font-size: 17px;
+      line-height: 1.6;
+      margin-top: 20px;
+    }
+
+    .heart {
+      position: fixed;
+      bottom: -30px;
+      animation: float 5s linear forwards;
+      font-size: 24px;
+    }
+
+    @keyframes appear {
+      from {
+        opacity: 0;
+        transform: scale(0.8);
+      }
+      to {
+        opacity: 1;
+        transform: scale(1);
+      }
+    }
+
+    @keyframes float {
+      from {
+        transform: translateY(0);
+        opacity: 1;
+      }
+      to {
+        transform: translateY(-110vh);
+        opacity: 0;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="card">
+
+    <img src="photo.jpg" class="photo" alt="Our photo">
+
+    <h1>For You ❤️</h1>
+
+    <p class="intro">
+      Ek chhoti si cheez banayi hai...<br>
+      sirf tumhare liye 🥹✨
+    </p>
+
+    <button onclick="showMessage()">
+      Open My Message 💌
+    </button>
+
+    <div id="message">
+      You are one of the most special people in my life. ❤️
+      <br><br>
+      Thank you for all the little moments,
+      the laughs and the memories. 🫶
+      <br><br>
+      Stay the same, always. ✨
+      <br><br>
+      <b>I'm really lucky to have you. ❤️</b>
+    </div>
+
+  </div>
+
+  <script>
+    function showMessage() {
+
+      document.getElementById("message").style.display = "block";
+
+      for (let i = 0; i < 30; i++) {
+
+        setTimeout(function() {
+
+          let heart = document.createElement("div");
+
+          heart.className = "heart";
+          heart.innerHTML = ["❤️", "💗", "✨", "💕"][Math.floor(Math.random() * 4)];
+
+          heart.style.left = Math.random() * 100 + "vw";
+          heart.style.animationDuration =
+            (3 + Math.random() * 3) + "s";
+
+          document.body.appendChild(heart);
+
+          setTimeout(function() {
+            heart.remove();
+          }, 6000);
+
+        }, i * 100);
+      }
+    }
+  </script>
+
+</body>
+</html>
